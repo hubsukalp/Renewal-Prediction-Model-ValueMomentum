@@ -1,74 +1,157 @@
 # 🛡️ Renewal Prediction Model
 
-**Project Type:** End-to-End Machine Learning & Explainable AI (XAI)  
-**Domain:** Insurance / Customer Retention
+### An End-to-End Machine Learning & Explainable AI (XAI) Project
 
 ---
 
-## 👥 Team Members
+## 👥 **Team Members**
+
 * **Sukalp Warhekar**
 * **Arnav Padole**
 * **Aryavardhan Deshmukh**
 
 ---
 
-## 📖 Project Overview
-This solution addresses **Renewal Prediction Model**. The goal is to predict which policyholders are likely to renew their policies and which are at risk of churning. 
+## 📖 **Project Overview**
 
-Unlike traditional "black-box" models, our solution prioritizes **Explainability**. We utilize **SHAP (SHapley Additive exPlanations)** to provide the business with clear reasons behind every prediction (e.g., "Customer is at risk because 'Monthly Charges' are too high relative to 'Tenure'").
+This project implements a **Renewal Prediction Model** for the insurance domain.
+The objective is to predict whether a customer will **renew** their policy or is **likely to churn**.
 
-## 🛠️ Tech Stack
-* **Language:** Python 3.12+
-* **Data Processing:** Pandas, NumPy
-* **Machine Learning:** XGBoost (Gradient Boosting), Scikit-Learn
-* **Class Balancing:** SMOTE (Synthetic Minority Over-sampling Technique)
-* **Explainability (XAI):** SHAP
-* **User Interface:** Streamlit
-
-* ---
-
-## ⚙️ Architecture & Workflow
-
-1.  **Data Ingestion:** Loading `customer_churn_data.csv`.
-2.  **Feature Engineering:** Creating high-impact features like `Charges_Per_Tenure` and `ContractTenure` interaction.
-3.  **Preprocessing:** * **RobustScaler** for numerical features (handles financial outliers).
-    * **OneHotEncoder** for categorical variables.
-4.  **Handling Imbalance:** Applied **SMOTE** to the training set to prevent bias towards the majority class.
-5.  **Modeling:** Trained an **XGBoost Classifier** for high performance.
-6.  **Deployment:** Interactive **Streamlit Dashboard** for real-time inference.
+Unlike traditional black-box ML systems, this solution emphasizes **Explainability** using **SHAP (SHapley Additive exPlanations)** to help business stakeholders understand *why* a prediction was made.
+Example:
+💬 *“Customer is at high risk because Monthly Charges are high relative to Tenure.”*
 
 ---
 
-## 📊 Model Performance
-The model was evaluated on an unseen test set (20% split):
+## 🛠️ **Tech Stack**
 
-| Metric | Score | Description |
-| :--- | :--- | :--- |
-| **AUC-ROC** | **~81.8%** | Excellent discrimination between Renew vs. Churn. |
-| **Accuracy** | **~77.5%** | Robust baseline accuracy. |
-| **Recall (Churn)** | **55%** | Identifies >50% of at-risk customers (High priority). |
+| Category             | Tools Used            |
+| -------------------- | --------------------- |
+| **Language**         | Python 3.12+          |
+| **Data Processing**  | Pandas, NumPy         |
+| **Machine Learning** | XGBoost, Scikit-Learn |
+| **Class Balancing**  | SMOTE                 |
+| **Explainable AI**   | SHAP                  |
+| **Deployment/UI**    | Streamlit             |
 
 ---
 
-## 🚀 How to Run Locally
+## ⚙️ **Project Architecture & Workflow**
 
-Follow these steps to set up the project on your machine.
+1. **Data Ingestion**
 
-### 1. Prerequisites
-Ensure you have Python installed. It is recommended to use a virtual environment.
+   * Load and inspect `customer_churn_data.csv`.
 
-### 2. Install Dependencies
+2. **Feature Engineering**
+
+   * Create impactful derived features like:
+
+     * `Charges_Per_Tenure`
+     * Interaction features such as `ContractTenure`.
+
+3. **Preprocessing**
+
+   * **RobustScaler** for numerical outlier-prone financial features.
+   * **OneHotEncoder** for categorical variables.
+
+4. **Handling Imbalanced Data**
+
+   * Apply **SMOTE** *only on the training set* to avoid bias towards the majority class.
+
+5. **Model Training**
+
+   * Train an **XGBoost Classifier** for optimal predictive performance.
+
+6. **Explainability (XAI)**
+
+   * Use **SHAP** to generate feature importance and per-customer explanations.
+
+7. **Deployment**
+
+   * Build an interactive **Streamlit dashboard** for real-time predictions and SHAP explanations.
+
+---
+
+## 📊 **Model Performance**
+
+Evaluation done on a **20% unseen test set**.
+
+| Metric             | Score      | Meaning                                                        |
+| ------------------ | ---------- | -------------------------------------------------------------- |
+| **AUC-ROC**        | **~81.8%** | Strong ability to distinguish Renew vs Churn                   |
+| **Accuracy**       | **~77.5%** | Stable performance across classes                              |
+| **Recall (Churn)** | **~55%**   | Captures more than half of at-risk customers (critical metric) |
+
+---
+
+## 🚀 **How to Run the Project Locally**
+
+### **1. Clone the Repository**
+
+```bash
+git clone <repository-url>
+cd renewal-prediction-model
+```
+
+### **2. Create & Activate Virtual Environment (Recommended)**
+
+```bash
+python -m venv venv
+source venv/bin/activate        # Linux/Mac
+venv\Scripts\activate           # Windows
+```
+
+### **3. Install Dependencies**
+
 ```bash
 pip install -r requirements.txt
+```
 
-### 3. Train the Model
-Run the training script to process data and generate the model files (`.joblib`).
+### **4. Train the Model**
+
+This will ingest data, preprocess it, apply SMOTE, train the XGBoost model, and save the final `.joblib` files.
+
 ```bash
 python train_model.py
+```
 
-### 4. Launch the Dashboard
-Start the Streamlit app to view the UI.
+### **5. Launch the Streamlit Dashboard**
+
 ```bash
-python -m streamlit run app.py
+streamlit run app.py
+```
+
+Once launched, the browser will open the dashboard where you can:
+
+* Upload inputs
+* Generate predictions
+* View SHAP explanations
 
 ---
+
+## 📁 **Project Structure**
+
+```
+├── app.py                 # Streamlit UI
+├── train_model.py         # Training pipeline
+├── model.joblib           # Saved XGBoost model (after training)
+├── preprocessor.joblib    # Scaler + Encoder pipeline
+├── requirements.txt        # Dependencies
+├── customer_churn_data.csv # Dataset
+└── README.md               # Project Documentation
+```
+
+---
+
+## 📝 **Key Features**
+
+* End-to-end ML pipeline: ingestion → preprocessing → modeling → deployment
+* Robust support for financial outliers
+* SMOTE-based class balancing
+* SHAP explainability for business clarity
+* Streamlit dashboard for real-time predictions
+* Production-ready folder structure
+
+---
+✅ A **proper GitHub commit message template**
+Just tell me!
