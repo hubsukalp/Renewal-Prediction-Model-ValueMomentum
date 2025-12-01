@@ -129,18 +129,6 @@ Once launched, the browser will open the dashboard where you can:
 
 ---
 
-## 📁 **Project Structure**
-
-```
-├── app.py                 # Streamlit UI
-├── train_model.py         # Training pipeline
-├── model.joblib           # Saved XGBoost model (after training)
-├── preprocessor.joblib    # Scaler + Encoder pipeline
-├── requirements.txt        # Dependencies
-├── customer_churn_data.csv # Dataset
-└── README.md               # Project Documentation
-```
-
 ---
 
 ## 📝 **Key Features**
@@ -150,8 +138,5 @@ Once launched, the browser will open the dashboard where you can:
 * SMOTE-based class balancing
 * SHAP explainability for business clarity
 * Streamlit dashboard for real-time predictions
-* Production-ready folder structure
 
 ---
-✅ A **proper GitHub commit message template**
-Just tell me!
